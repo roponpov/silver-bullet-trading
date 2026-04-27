@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silver Bullet — Trading Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0b0e;
+  --bg2: #111318;
+  --bg3: #181b22;
+  --bg4: #1e2230;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e8eaf0;
+  --text2: #8b90a0;
+  --text3: #555b6e;
+  --accent: #c8f135;
+  --accent2: #9ee600;
+  --accent-dim: rgba(200,241,53,0.12);
+  --accent-glow: rgba(200,241,53,0.06);
+  --gold: #f5c842;
+  --gold-dim: rgba(245,200,66,0.12);
+  --red: #ff5f5f;
+  --red-dim: rgba(255,95,95,0.1);
+  --blue: #5b9cf6;
+  --blue-dim: rgba(91,156,246,0.1);
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.1);
+  --amber: #fb923c;
+  --amber-dim: rgba(251,146,60,0.1);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --mono: 'Space Mono', monospace;
+  --display: 'Syne', sans-serif;
+  --body: 'DM Sans', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: .4;
+}
+
+/* ─── LAYOUT ─── */
+.shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── HEADER ─── */
+.site-header {
+  padding: 36px 0 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.header-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.pill-accent { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(200,241,53,0.2); }
+.pill-dim { background: rgba(255,255,255,0.04); color: var(--text3); border: 1px solid var(--border); }
+.pill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 2s ease-in-out infinite; }
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.site-header h1 {
+  font-family: var(--display);
+  font-size: clamp(26px, 5vw, 44px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #fff 0%, #b0b8cc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.site-header h1 span {
+  -webkit-text-fill-color: var(--accent);
+}
+
+.header-sub {
+  font-size: 14px;
+  color: var(--text2);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-sub-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.header-sub-item svg { opacity: .5; }
+
+/* ─── TABS ─── */
+.tab-nav {
+  display: flex;
+  gap: 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+
+.tab-btn {
+  flex-shrink: 0;
+  padding: 12px 18px;
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text3);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+.tab-btn:hover { color: var(--text2); }
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ─── PANEL ─── */
+.panel { display: none; padding-top: 28px; }
+.panel.active { display: block; animation: fadeUp .25s ease; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTION LABEL ─── */
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin: 28px 0 12px;
+}
+.section-label:first-child { margin-top: 0; }
+
+/* ─── TIME WINDOWS ─── */
+.windows-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .windows-grid { grid-template-columns: 1fr; }
+}
+
+.window-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+
+.window-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--border2);
+  border-radius: 2px 2px 0 0;
+}
+
+.window-card.primary { border-color: rgba(200,241,53,0.25); }
+.window-card.primary::before { background: var(--accent); }
+
+.window-card:hover { border-color: var(--border2); }
+.window-card.primary:hover { border-color: rgba(200,241,53,0.4); }
+
+.window-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.star-badge {
+  background: var(--accent-dim);
+  color: var(--accent);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+}
+
+.window-time {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin-bottom: 4px;
+}
+
+.window-card.primary .window-time { color: var(--accent); }
+
+.window-desc {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* ─── INFO CARD ─── */
+.info-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 10px;
+}
+
+.info-card-title {
+  font-family: var(--display);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.info-card-body {
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+/* ─── TIMELINE ─── */
+.timeline { position: relative; padding-left: 28px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--border2), var(--border), transparent);
+}
+
+.tl-item {
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.tl-item:last-child { padding-bottom: 0; }
+
+.tl-dot {
+  position: absolute;
+  left: -24px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+}
+
+.tl-dot.hl { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 8px rgba(91,156,246,.4); }
+.tl-dot.success { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 8px rgba(200,241,53,.3); }
+.tl-dot.danger { background: var(--red); border-color: var(--red); box-shadow: 0 0 8px rgba(255,95,95,.3); }
+
+.tl-time {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 3px;
+}
+
+.tl-title {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 3px;
+  color: var(--text);
+}
+
+.tl-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+/* ─── STEPS ─── */
+.step-item {
+  display: flex;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.step-item:last-child { border-bottom: none; }
+
+.step-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg4);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 1px;
+}
+
+.step-body { flex: 1; }
+
+.step-title {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: var(--text);
+}
+
+.step-desc {
+  font-size: 13.5px;
+  color: var(--text2);
+  line-height: 1.7;
+}
+
+.step-tip {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: var(--accent-glow);
+  border: 1px solid rgba(200,241,53,0.15);
+  border-radius: 8px;
+  font-size: 12.5px;
+  color: rgba(200,241,53,0.85);
+  line-height: 1.6;
+}
+
+/* ─── CHECKLIST ─── */
+.progress-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.progress-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  white-space: nowrap;
+}
+
+.progress-track {
+  flex: 1;
+  height: 3px;
+  background: var(--bg4);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width .4s cubic-bezier(.4,0,.2,1);
+  width: 0%;
+}
+
+.reset-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.reset-btn:hover { color: var(--text2); border-color: var(--border2); }
+
+.checklist { }
+
+.check-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background .15s;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.check-row:last-child { border-bottom: none; }
+.check-row:hover { background: rgba(255,255,255,0.02); }
+
+.check-box {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+
+.check-row.done .check-box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check-row.done .check-box::after {
+  content: '';
+  width: 6px;
+  height: 4px;
+  border-left: 2px solid #0a0b0e;
+  border-bottom: 2px solid #0a0b0e;
+  transform: rotate(-45deg) translateY(-1px);
+  display: block;
+}
+
+.check-label {
+  font-size: 13.5px;
+  color: var(--text);
+  line-height: 1.55;
+  transition: color .2s;
+}
+
+.check-row.done .check-label {
+  color: var(--text3);
+  text-decoration: line-through;
+  text-decoration-color: rgba(255,255,255,.15);
+}
+
+.check-sub {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+.entry-signal {
+  display: none;
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: rgba(74,222,128,0.07);
+  border: 1px solid rgba(74,222,128,0.2);
+  border-radius: var(--radius-lg);
+}
+
+.entry-signal-title {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 4px;
+}
+
+.entry-signal-desc {
+  font-size: 13px;
+  color: rgba(74,222,128,0.7);
+}
+
+/* ─── MANAGE STEPS same as step-item ─── */
+
+/* ─── RULE BLOCKS ─── */
+.rule-block {
+  border-left: 2px solid var(--red);
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--bg2);
+}
+
+.rule-block.green { border-left-color: var(--accent); }
+.rule-block.amber { border-left-color: var(--amber); }
+.rule-block.blue  { border-left-color: var(--blue); }
+
+.rule-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.rule-desc {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.65;
+}
+
+/* ─── BADGE GRID ─── */
+.badge-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 16px 0 4px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .01em;
+}
+
+.badge-red   { background: var(--red-dim);   color: var(--red);   border: 1px solid rgba(255,95,95,.15); }
+.badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(74,222,128,.15); }
+.badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(251,146,60,.15); }
+.badge-blue  { background: var(--blue-dim);  color: var(--blue);  border: 1px solid rgba(91,156,246,.15); }
+.badge-gold  { background: var(--gold-dim);  color: var(--gold);  border: 1px solid rgba(245,200,66,.15); }
+
+/* ─── CONSISTENCY CARD ─── */
+.schedule-grid {
+  display: grid;
+  gap: 0;
+}
+
+.sched-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.sched-row:last-child { border-bottom: none; }
+
+.sched-time {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  min-width: 90px;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.sched-action { font-size: 13.5px; color: var(--text2); line-height: 1.6; }
+.sched-action strong { color: var(--text); font-weight: 500; }
+
+/* ─── STAT ROW ─── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 500px) { .stat-row { grid-template-columns: 1fr 1fr; } }
+
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+
+.stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+
+.stat-val {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.stat-val.accent { color: var(--accent); }
+.stat-val.gold   { color: var(--gold); }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 4px; }
+
+/* ─── MOBILE ─── */
+@media (max-width: 640px) {
+  .shell { padding: 0 14px 60px; }
+  .site-header { padding-top: 24px; }
+  .site-header h1 { font-size: 28px; }
+  .tab-btn { padding: 10px 14px; font-size: 12px; }
+  .step-item { gap: 12px; }
+  .windows-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-eyebrow">
+      <span class="pill pill-accent"><span class="pill-dot"></span>ICT Model</span>
+      <span class="pill pill-dim">UTC+7 · Cambodia</span>
+      <span class="pill pill-dim">1–2H Windows Only</span>
+    </div>
+    <h1>Silver Bullet<br><span>Trading Playbook</span></h1>
+    <div class="header-sub">
+      <span class="header-sub-item">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.2"/><path d="M8 4.5V8.5L10.5 10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Primary Window: 20:00 – 21:00 PM
+      </span>
+      <span class="header-sub-item">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 1.5V4M11 1.5V4M2 7h12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        Full Pre-Entry Process
+      </span>
+      <span class="header-sub-item">
+        <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M8 3l5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Max 1% Risk Per Trade
+      </span>
+    </div>
+
+    <!-- TABS -->
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" onclick="showTab('times',this)">Session Times</button>
+      <button class="tab-btn" onclick="showTab('prep',this)">Pre-Session Prep</button>
+      <button class="tab-btn" onclick="showTab('entry',this)">Entry Checklist</button>
+      <button class="tab-btn" onclick="showTab('manage',this)">Manage &amp; Exit</button>
+      <button class="tab-btn" onclick="showTab('rules',this)">Rules &amp; Mistakes</button>
+    </nav>
+  </header>
+
+  <!-- ═══ TAB: TIMES ═══ -->
+  <section id="tab-times" class="panel active" role="tabpanel">
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-label">Windows per day</div>
+        <div class="stat-val accent">3</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Best window</div>
+        <div class="stat-val accent">20:00 PM</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Max trades / window</div>
+        <div class="stat-val gold">1</div>
+      </div>
+    </div>
+
+    <div class="section-label">3 Silver Bullet windows — Cambodia (UTC+7)</div>
+
+    <div class="windows-grid">
+      <div class="window-card">
+        <div class="window-label">Window 1 · London</div>
+        <div class="window-time">10:00 – 11:00</div>
+        <div class="window-desc">NY midnight Silver Bullet. Low volatility, tight spreads. Weakest of the three.</div>
+      </div>
+      <div class="window-card primary">
+        <div class="window-label">Window 2 · NY AM <span class="star-badge">★ Primary</span></div>
+        <div class="window-time">20:00 – 21:00</div>
+        <div class="window-desc">NY open 9–10 AM. Highest institutional volume. Your main trading window every day.</div>
+      </div>
+      <div class="window-card">
+        <div class="window-label">Window 3 · NY PM</div>
+        <div class="window-time">02:00 – 03:00</div>
+        <div class="window-desc">NY 3–4 PM close. Secondary setup. Only trade if rested and bias still valid.</div>
+      </div>
+    </div>
+
+    <div class="info-card" style="border-color: rgba(200,241,53,0.1);">
+      <div class="info-card-title">Why only these windows?</div>
+      <div class="info-card-body">ICT's Silver Bullet works because it occurs during peak institutional order flow — smart money is actively engineering liquidity and delivering price within these specific 1-hour windows. Outside these windows, price is random and the model has no edge. Trading outside the window = gambling.</div>
+    </div>
+
+    <div class="section-label" style="margin-top: 28px;">Your daily schedule (Cambodia time)</div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">06:30 – 07:30 AM</div>
+        <div class="tl-title">Wake up — HTF analysis</div>
+        <div class="tl-desc">Mark key levels on Weekly, Daily, 4H. Identify directional bias. Check overnight range. No trades yet — this is analysis only.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot hl"></div>
+        <div class="tl-time">19:30 PM</div>
+        <div class="tl-title">Sit down 30 min early — prepare</div>
+        <div class="tl-desc">Charts open, all levels marked, bias confirmed, news checked. Be completely ready before 20:00. Do NOT scramble after the window opens.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot success"></div>
+        <div class="tl-time">20:00 – 21:00 PM ★ Primary</div>
+        <div class="tl-title">WINDOW 2 — Active Silver Bullet</div>
+        <div class="tl-desc">Watch and wait. Look for liquidity sweep → FVG formation → retracement into FVG. 1 trade maximum. If no clean setup, no trade — that is also a correct decision.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-time">21:00 PM</div>
+        <div class="tl-title">Window closes — stop trading</div>
+        <div class="tl-desc">Log results. Screenshot and journal the trade. Walk away completely. No revenge trades after the window.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot danger"></div>
+        <div class="tl-time">01:30 AM (optional only)</div>
+        <div class="tl-title">Window 3 preparation</div>
+        <div class="tl-desc">02:00–03:00 AM. Only take this window if you are fully rested and the daily bias from your morning analysis is still valid. Skip if tired — fatigue causes mistakes.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ TAB: PREP ═══ -->
+  <section id="tab-prep" class="panel" role="tabpanel">
+
+    <div class="info-card" style="margin-bottom: 24px; background: var(--accent-glow); border-color: rgba(200,241,53,0.15);">
+      <div class="info-card-title" style="color: var(--accent);">Do all of this before 19:30 PM</div>
+      <div class="info-card-body">This is your edge. 90% of traders skip preparation and wonder why they lose. If you walk through these 7 steps every day, you will know exactly what you are looking for before price moves.</div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-title">Open Weekly chart — establish macro bias</div>
+        <div class="step-desc">Look left at the last 8–12 weekly candles. Is price trending up or down? Mark the most recent significant swing High and swing Low. Note if price is currently inside a Weekly Fair Value Gap (FVG) or Premium/Discount zone. This is your compass — it tells you whether the market is in a bullish or bearish delivery.</div>
+        <div class="step-tip">→ Ask yourself: "Is price drawing toward buy-side or sell-side liquidity at the weekly level?" Write it down before moving to the next timeframe.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-title">Drop to Daily chart — mark 5 key elements</div>
+        <div class="step-desc">In this exact order: (A) Previous Day High (PDH) and Previous Day Low (PDL) — draw horizontal lines. (B) Any unfilled Daily Fair Value Gaps — 3-candle imbalances that price has not returned to. (C) Buy-side liquidity above: equal highs, prior day highs, obvious swing highs with stops resting above. (D) Sell-side liquidity below: equal lows, prior day lows. (E) Daily bias: is today bullish or bearish based on the sequence of highs and lows?</div>
+        <div class="step-tip">→ Your trade MUST align with the Daily bias. Bullish day = only look for longs. Bearish day = only look for shorts. This is non-negotiable.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-title">Drop to 4H chart — identify Draw on Liquidity</div>
+        <div class="step-desc">Where is the nearest 4H liquidity target — a previous 4H high (buy-side) or 4H low (sell-side)? This is where price is being delivered during the session. Mark any 4H FVGs between current price and that target. The 4H chart tells you the WHERE — the destination of the move you will be entering.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-title">Drop to 1H chart — mark trade-level structure</div>
+        <div class="step-desc">Now identify: (A) 1H FVGs sitting between current price and the Draw on Liquidity. (B) Order Blocks — the last bearish candle before a bullish impulse move (for longs), or the last bullish candle before a bearish drop (for shorts). (C) Current 1H swing high and swing low. These are the zones you will be watching for entries during the Silver Bullet window.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <div class="step-title">Confirm directional bias — write it down</div>
+        <div class="step-desc">All three higher timeframes (Weekly, Daily, 4H) must agree on direction. If they do, write this sentence: "Today I am [LONG / SHORT] biased. Target = [level] at [price]." If any timeframe conflicts — for example Daily is bullish but price is inside a Weekly bearish OB — skip today. No clear confluence = no trade.</div>
+        <div class="step-tip">→ If you cannot write the sentence clearly, the bias is not clear enough to trade. No trade is the correct decision.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">06</div>
+      <div class="step-body">
+        <div class="step-title">Check economic calendar — filter news events</div>
+        <div class="step-desc">Open ForexFactory or Investing.com. Look for any red-impact (high) news events within 30 minutes of your window. If there is a major US data release at 20:30 (e.g. NFP, CPI, FOMC) — skip the window entirely. News creates false FVGs and invalid sweeps that look like setups but are not.</div>
+        <div class="step-tip">→ Cambodia = UTC+7. New York 8:30 AM news = 20:30 PM Cambodia. Always convert. If in doubt, skip.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">07</div>
+      <div class="step-body">
+        <div class="step-title">Set up your chart layout before 19:30</div>
+        <div class="step-desc">Have these three charts open and ready: Daily (context and bias), 1H (trade structure and zones), 5M or 1M (entry execution). All levels already marked. Set an alert for 20:00 if needed. Do your mental check: bias confirmed, direction clear, levels marked, news clear, risk calculated. You are now ready.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ TAB: ENTRY ═══ -->
+  <section id="tab-entry" class="panel" role="tabpanel">
+
+    <div class="info-card" style="margin-bottom: 22px; background: var(--bg2);">
+      <div class="info-card-title">Tick every item before entering any trade</div>
+      <div class="info-card-body">All 12 must be confirmed. If even one is missing, there is no trade. The discipline of this checklist is what separates consistent traders from gamblers.</div>
+    </div>
+
+    <div class="progress-row">
+      <span class="progress-label" id="prog-label">0 / 12</span>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+      <button class="reset-btn" onclick="resetChecks()">↺ Reset</button>
+    </div>
+
+    <div class="checklist" id="checklist">
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">1. It is currently inside the Silver Bullet window (20:00–21:00 PM or 02:00–03:00 AM Cambodia time)</div>
+          <div class="check-sub">Outside the window = no trade, regardless of how good the setup looks</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">2. HTF bias confirmed — Weekly, Daily, and 4H all agree on the same direction</div>
+          <div class="check-sub">Write it: "Bullish" or "Bearish" — if you cannot write it clearly, the bias is not confirmed</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">3. No high-impact news event within 30 minutes of this window</div>
+          <div class="check-sub">Check ForexFactory before sitting down at 19:30 — not during the window</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">4. A clear Draw on Liquidity is identified on 4H or 1H — you know WHERE price is being delivered</div>
+          <div class="check-sub">PDH, PDL, 4H swing high/low, or a significant liquidity pool. Must be specific.</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">5. Price has swept a liquidity level (equal highs/lows, previous high or low) to START the setup</div>
+          <div class="check-sub">The liquidity sweep is the trigger event. Without it, the Silver Bullet has NOT begun. Do not enter before the sweep.</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">6. After the sweep, price created a clean Fair Value Gap (FVG) on the 1M or 5M chart</div>
+          <div class="check-sub">A 3-candle imbalance in the direction OPPOSITE to the sweep. This is your entry zone.</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">7. The FVG direction aligns with the HTF bias (bullish FVG in bullish bias / bearish FVG in bearish bias)</div>
+          <div class="check-sub">Counter-trend FVGs are institutional traps. Only trade WITH the bias direction.</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">8. The FVG sits within or near a 1H Order Block or Demand/Supply zone</div>
+          <div class="check-sub">FVG inside strong structure = high confluence. FVG in open space = lower quality — skip it.</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">9. Price is currently retracing INTO the FVG — it has not already passed through it</div>
+          <div class="check-sub">Wait for price to enter the FVG. Do not chase price that has already left the FVG — the entry is gone.</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">10. Stop loss is placed BELOW the FVG low (for longs) or ABOVE the FVG high (for shorts)</div>
+          <div class="check-sub">The SL must be at a logical structure level that invalidates the trade — not a random number of pips</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">11. Risk/Reward is minimum 1:2 — the target is at least 2× the stop distance away</div>
+          <div class="check-sub">Target = the identified Draw on Liquidity. If the RR is under 1:2, the trade is not worth taking.</div>
+        </div>
+      </div>
+
+      <div class="check-row" onclick="toggle(this)">
+        <div class="check-box"></div>
+        <div>
+          <div class="check-label">12. Position size calculated — risk is maximum 1% of account on this single trade</div>
+          <div class="check-sub">Calculate lot size before entering. Emotional sizing is the fastest way to blow an account.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="entry-signal" id="entry-signal">
+      <div class="entry-signal-title">✓ All 12 confirmed — you may enter the trade</div>
+      <div class="entry-signal-desc">Execute at your planned price. Immediately set your stop loss and take profit. Do not move them after entry.</div>
+    </div>
+
+  </section>
+
+  <!-- ═══ TAB: MANAGE ═══ -->
+  <section id="tab-manage" class="panel" role="tabpanel">
+
+    <div class="info-card" style="margin-bottom: 24px; background: var(--bg2);">
+      <div class="info-card-title">After entry — your only job is to follow the plan</div>
+      <div class="info-card-body">Most traders destroy profitable trades by over-managing. These 6 steps tell you exactly when to act and when to do nothing.</div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <div class="step-title">Immediately after entry — place SL and TP orders</div>
+        <div class="step-desc">The moment you enter, place your stop loss and take profit in the market. Do not leave the trade unprotected for even one second. Both orders must be live before you do anything else. This removes all emotion from management.</div>
+        <div class="step-tip">→ SL: below the FVG low (long) / above the FVG high (short). TP1: 1:1 target (1R). TP2: Draw on Liquidity (2R or better).</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <div class="step-title">Do nothing until price reaches the 1:1 level</div>
+        <div class="step-desc">Once the trade is live, your job is to sit on your hands and do nothing. Do not move the SL. Do not close early because you are nervous. Do not watch every tick. The setup already told you the direction — trust it. The hardest skill in all of trading is patience with a live position.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <div class="step-title">At 1:1 — close 50% of position, move SL to breakeven</div>
+        <div class="step-desc">When price reaches your TP1 (1R away from entry), close exactly half the position. Then move your stop loss to your exact entry price. You have now locked in profit and eliminated risk on the remaining position — the rest of the trade is free.</div>
+        <div class="step-tip">→ This is the ONLY time you touch the trade actively. After this, leave the remaining position completely alone.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <div class="step-title">Let remaining 50% run to full Draw on Liquidity target</div>
+        <div class="step-desc">The second half is targeting the Draw on Liquidity you identified in pre-session prep — typically a 1:2 to 1:3 RR. Do not manually close this position unless the market structure changes fundamentally. The setup already told you where price is going. Let it go there.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <div class="step-title">Window closes at 21:00 — close all open positions</div>
+        <div class="step-desc">If the Silver Bullet window ends and the trade has not reached TP2, close it manually. The edge of this model exists only within the 1-hour window. Holding past 21:00 means you are holding a random trade with no model backing it.</div>
+        <div class="step-tip">→ Exception: if price is 80%+ toward TP2 with clear momentum continuation, you may let it run. Use this judgment rarely. Discipline always first.</div>
+      </div>
+    </div>
+
+    <div class="step-item">
+      <div class="step-num">06</div>
+      <div class="step-body">
+        <div class="step-title">Journal immediately after the window (21:00–21:15 PM)</div>
+        <div class="step-desc">Take a screenshot of the trade. Write the following: entry reason, SL and TP levels, what the HTF bias was, what the sweep looked like, what the FVG looked like, outcome, what you did correctly, what you could improve. Without journaling you are collecting losses without collecting lessons.</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══ TAB: RULES ═══ -->
+  <section id="tab-rules" class="panel" role="tabpanel">
+
+    <div class="section-label">Non-negotiable rules — never break these</div>
+
+    <div class="rule-block">
+      <div class="rule-title">1 trade per window — maximum</div>
+      <div class="rule-desc">You get exactly one attempt per Silver Bullet window. If you miss the setup or the trade fails, the window is over. No second attempts, no re-entries, no averaging down. One clean trade or nothing.</div>
+    </div>
+
+    <div class="rule-block">
+      <div class="rule-title">Bias first, always — setup means nothing without context</div>
+      <div class="rule-desc">Never look for a setup before confirming HTF bias. A perfectly formed FVG trading against the daily bias is a losing trade. Wrong direction always loses eventually.</div>
+    </div>
+
+    <div class="rule-block amber">
+      <div class="rule-title">No FVG = no trade</div>
+      <div class="rule-desc">The Fair Value Gap is the entry model. No clean 3-candle imbalance after the liquidity sweep means the setup has not formed. Do not substitute with "close enough" or "it almost looks like an FVG." Standards must be exact every time.</div>
+    </div>
+
+    <div class="rule-block amber">
+      <div class="rule-title">Liquidity sweep must occur first — before any entry</div>
+      <div class="rule-desc">The Silver Bullet sequence is: sweep → FVG → retracement → entry. If price has NOT swept a key level inside the window, the setup has not begun. Entering before the sweep is anticipating, not reacting. Wait.</div>
+    </div>
+
+    <div class="rule-block green">
+      <div class="rule-title">Maximum 1% account risk per trade</div>
+      <div class="rule-desc">Even the highest-quality setups will lose sometimes. A 5-trade losing streak at 1% = 5% drawdown (survivable). At 5% risk = 25% drawdown (account damage). Small risk keeps you alive long enough to become consistent.</div>
+    </div>
+
+    <div class="rule-block green">
+      <div class="rule-title">Emotional state is part of the checklist</div>
+      <div class="rule-desc">If you are angry, tired, scared, anxious, or overconfident — there is no trade that day. Emotional trading causes deviation from rules. A skipped day is always better than an impulsive trade.</div>
+    </div>
+
+    <div class="section-label" style="margin-top: 28px;">Most common mistakes — avoid every one of these</div>
+
+    <div class="badge-grid">
+      <span class="badge badge-red">Trading outside window</span>
+      <span class="badge badge-red">No HTF bias check</span>
+      <span class="badge badge-red">Entering before the sweep</span>
+      <span class="badge badge-red">No FVG — forced entry</span>
+      <span class="badge badge-red">Moving SL wider mid-trade</span>
+      <span class="badge badge-red">Closing winners too early</span>
+      <span class="badge badge-red">Trading during news</span>
+      <span class="badge badge-amber">Over-leveraging "clear" setups</span>
+      <span class="badge badge-amber">2+ trades in same window</span>
+      <span class="badge badge-amber">Counter-bias FVG entry</span>
+      <span class="badge badge-amber">Ignoring the Draw on Liquidity</span>
+      <span class="badge badge-blue">Not journaling every trade</span>
+      <span class="badge badge-blue">Skipping pre-session prep</span>
+      <span class="badge badge-blue">Sitting down late (after 20:00)</span>
+    </div>
+
+    <div class="section-label" style="margin-top: 28px;">Consistency formula — same process every single day</div>
+
+    <div class="info-card">
+      <div class="schedule-grid">
+        <div class="sched-row">
+          <div class="sched-time">06:30 AM</div>
+          <div class="sched-action"><strong>HTF analysis</strong> — Weekly, Daily, 4H. Mark levels. Confirm bias. 30 minutes.</div>
+        </div>
+        <div class="sched-row">
+          <div class="sched-time">19:30 PM</div>
+          <div class="sched-action"><strong>Sit down</strong> — Review levels, confirm bias still valid, news checked, chart ready.</div>
+        </div>
+        <div class="sched-row">
+          <div class="sched-time">20:00 PM</div>
+          <div class="sched-action"><strong>Window opens</strong> — Watch only. Wait for sweep. No action until setup confirms.</div>
+        </div>
+        <div class="sched-row">
+          <div class="sched-time">20:00–21:00</div>
+          <div class="sched-action"><strong>Trade or no trade</strong> — Both are correct decisions. Forced trades destroy accounts.</div>
+        </div>
+        <div class="sched-row">
+          <div class="sched-time">21:00 PM</div>
+          <div class="sched-action"><strong>Close everything</strong> — Journal the session. Screenshot. Walk away completely.</div>
+        </div>
+        <div class="sched-row">
+          <div class="sched-time">Daily</div>
+          <div class="sched-action"><strong>Repeat</strong> — 250 days a year. Same process. Discipline and patience compound into edge.</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</div><!-- end shell -->
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggle(el) {
+  el.classList.toggle('done');
+  updateProgress();
+}
+
+function updateProgress() {
+  var done = document.querySelectorAll('.check-row.done').length;
+  var total = document.querySelectorAll('.check-row').length;
+  document.getElementById('prog-label').textContent = done + ' / ' + total;
+  document.getElementById('prog-fill').style.width = Math.round(done / total * 100) + '%';
+  document.getElementById('entry-signal').style.display = (done === total) ? 'block' : 'none';
+}
+
+function resetChecks() {
+  document.querySelectorAll('.check-row').forEach(r => r.classList.remove('done'));
+  updateProgress();
+}
+</script>
+</body>
+</html>
